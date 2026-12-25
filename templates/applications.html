@@ -1,0 +1,133 @@
+
+{% extends "base.html" %}
+
+{% block title %}Applicants | Hirvella{% endblock %}
+
+{% block content %}
+
+<section class="page-heading">
+    <p class="eyebrow">RECRUITER WORKSPACE</p>
+    <h1>{{ job.title }}</h1>
+    <p class="muted">{{ job.company }} · Applicant Overview</p>
+</section>
+
+<section class="applicants-section">
+
+    {% if applications %}
+
+        {% for application in applications %}
+
+        <article class="applicant-card">
+
+            <div class="applicant-heading">
+                <div>
+                    <p class="eyebrow">CANDIDATE</p>
+                    <h2>{{ application.applicant_name }}</h2>
+                    <p class="muted">
+                        {{ application.applicant_email }}
+                        {% if application.applicant_phone %}
+                            · {{ application.applicant_phone }}
+                        {% endif %}
+                    </p>
+                </div>
+
+                <span class="status">{{ application.status }}</span>
+            </div>
+
+            <div class="profile-detail-grid">
+
+                <div class="profile-detail">
+                    <h3>Contact Details</h3>
+                    <p><strong>Email:</strong> {{ application.applicant_email or 'Not provided' }}</p>
+                    <p><strong>Phone:</strong> {{ application.applicant_phone or 'Not provided' }}</p>
+                    <p><strong>Location:</strong> {{ application.applicant_location or 'Not provided' }}</p>
+                </div>
+
+                <div class="profile-detail">
+                    <h3>Qualifications</h3>
+                    <p><strong>University:</strong> {{ application.applicant_university or 'Not provided' }}</p>
+                    <p><strong>Degree:</strong> {{ application.applicant_degree or 'Not provided' }}</p>
+                    <p><strong>Branch:</strong> {{ application.applicant_branch or 'Not provided' }}</p>
+                    <p><strong>Graduation year:</strong> {{ application.applicant_graduation_year or 'Not provided' }}</p>
+                </div>
+
+                <div class="profile-detail">
+                    <h3>Skills & Certifications</h3>
+                    <p><strong>Skills:</strong></p>
+                    <p class="preserve-lines">{{ application.applicant_skills or 'Not provided' }}</p>
+                    <p><strong>Certifications:</strong></p>
+                    <p class="preserve-lines">{{ application.applicant_certifications or 'Not provided' }}</p>
+                </div>
+
+                <div class="profile-detail">
+                    <h3>Experience & Projects</h3>
+                    <p><strong>Internships:</strong></p>
+                    <p class="preserve-lines">{{ application.applicant_internships or 'Not provided' }}</p>
+                    <p><strong>Previous jobs:</strong></p>
+                    <p class="preserve-lines">{{ application.applicant_previous_jobs or 'Not provided' }}</p>
+                    <p><strong>Projects:</strong></p>
+                    <p class="preserve-lines">{{ application.applicant_projects or 'Not provided' }}</p>
+                </div>
+
+            </div>
+
+            {% if application.applicant_other_details %}
+            <div class="profile-detail">
+                <h3>Additional Information</h3>
+                <p class="preserve-lines">{{ application.applicant_other_details }}</p>
+            </div>
+            {% endif %}
+
+            {% if application.cover_letter %}
+            <div class="profile-detail">
+                <h3>Application Note</h3>
+                <p class="preserve-lines">{{ application.cover_letter }}</p>
+            </div>
+            {% endif %}
+
+            <div class="applicant-footer">
+                <p class="muted">Applied: {{ application.applied_at }}</p>
+
+                {% if application.resume_filename %}
+                <a class="button button-dark"
+                   href="{{ url_for('download_application_resume', application_id=application.id) }}">
+                    Download Resume
+                </a>
+                {% else %}
+                <span class="muted">No resume uploaded</span>
+                {% endif %}
+            </div>
+
+            <form class="status-form applicant-status-form"
+                  method="POST"
+                  action="{{ url_for('update_application_status', application_id=application.id) }}">
+
+                <label for="status-{{ application.id }}">Application status</label>
+
+                <select id="status-{{ application.id }}" name="status">
+                    {% for status in ['Submitted', 'Under Review', 'Shortlisted', 'Rejected', 'Hired'] %}
+                    <option value="{{ status }}"
+                        {% if application.status == status %}selected{% endif %}>
+                        {{ status }}
+                    </option>
+                    {% endfor %}
+                </select>
+
+                <button class="button button-small" type="submit">Save Status</button>
+            </form>
+
+        </article>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty-state">
+            <p>No applications have been received for this role yet.</p>
+        </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

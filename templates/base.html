@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Hirvella | Talent & Careers{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a class="brand" href="{{ url_for('home') }}">
+            Hirvella<span>.</span>
+        </a>
+
+        <div class="nav-links">
+            <a href="{{ url_for('home') }}"
+               class="{% if request.endpoint == 'home' %}active{% endif %}">
+                Home
+            </a>
+
+            <a href="{{ url_for('jobs') }}"
+               class="{% if request.endpoint in ['jobs', 'apply'] %}active{% endif %}">
+                Find Jobs
+            </a>
+
+            {% if session.get('user_id') %}
+                <a href="{{ url_for('dashboard') }}"
+                   class="{% if request.endpoint == 'dashboard' %}active{% endif %}">
+                    Dashboard
+                </a>
+
+                {% if session.get('user_role') == 'recruiter' %}
+                    <a href="{{ url_for('post_job') }}"
+                       class="{% if request.endpoint == 'post_job' %}active{% endif %}">
+                        Post a Job
+                    </a>
+                {% else %}
+                    <a href="{{ url_for('my_profile') }}"
+                       class="{% if request.endpoint == 'my_profile' %}active{% endif %}">
+                        My Profile
+                    </a>
+                {% endif %}
+
+                <a class="nav-cta" href="{{ url_for('logout') }}">Log out</a>
+            {% else %}
+                <a href="{{ url_for('login') }}"
+                   class="{% if request.endpoint == 'login' %}active{% endif %}">
+                    Log in
+                </a>
+
+                <a class="nav-cta" href="{{ url_for('register') }}">
+                    Create account
+                </a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <main>
+        <div class="flash-wrap">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for category, message in messages %}
+                    <div class="flash {{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endwith %}
+        </div>
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <a class="brand footer-brand" href="{{ url_for('home') }}">
+            Hirvella<span>.</span>
+        </a>
+        <p>Thoughtful connections. Meaningful careers.</p>
+        <small>© 2026 Hirvella. All rights reserved.</small>
+    </footer>
+
+</body>
+</html>

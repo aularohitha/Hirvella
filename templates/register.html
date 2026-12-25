@@ -1,0 +1,103 @@
+
+{% extends "base.html" %}
+
+{% block title %}Create Account | Hirvella{% endblock %}
+
+{% block content %}
+
+<section class="auth-layout">
+
+    <div class="auth-aside">
+
+        <p class="eyebrow">YOUR NEXT CHAPTER</p>
+
+        <h1>
+            Make room for<br>
+            <em>what's next.</em>
+        </h1>
+
+        <p>
+            Join a community built around better career
+            and hiring connections.
+        </p>
+
+    </div>
+
+
+    <div class="auth-card">
+
+        <p class="eyebrow">GET STARTED</p>
+
+        <h2>Create your account</h2>
+
+        <p class="muted">
+            It only takes a moment to get started.
+        </p>
+
+
+        <form method="POST" action="{{ url_for('register') }}">
+
+            <label for="name">Full Name</label>
+
+            <input
+                type="text"
+                id="name"
+                name="name"
+                placeholder="Enter your full name"
+                required
+            >
+
+
+            <label for="email">Email Address</label>
+
+            <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="Enter your email"
+                required
+            >
+
+
+            <label for="password">Password</label>
+
+            <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="At least 8 characters"
+                minlength="8"
+                required
+            >
+
+
+            <label for="role">Account Type</label>
+
+            <select id="role" name="role" required>
+
+                <option value="">Choose account type</option>
+
+                <option value="job_seeker">Job Seeker</option>
+
+                <option value="recruiter">Recruiter</option>
+
+            </select>
+
+
+            <button class="button button-dark button-full" type="submit">
+                Create Account
+            </button>
+
+        </form>
+
+
+        <p class="auth-switch">
+            Already have an account?
+            <a href="{{ url_for('login') }}">Log in</a>
+        </p>
+
+    </div>
+
+</section>
+
+{% endblock %}

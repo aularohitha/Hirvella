@@ -1,0 +1,227 @@
+
+{% extends "base.html" %}
+
+{% block title %}My Profile | Hirvella{% endblock %}
+
+{% block content %}
+
+<section class="page-heading">
+    <p class="eyebrow">JOB SEEKER PROFILE</p>
+    <h1>My Profile</h1>
+    <p class="muted">
+        Complete your information so recruiters can understand your qualifications and experience.
+    </p>
+</section>
+
+<section class="profile-page">
+
+    <form method="POST"
+          action="{{ url_for('my_profile') }}"
+          enctype="multipart/form-data">
+
+        <!-- 01. USER DETAILS -->
+
+        <div class="profile-card">
+
+            <div class="profile-section-heading">
+                <p class="eyebrow">PERSONAL INFORMATION</p>
+                <h2>01. User Details</h2>
+            </div>
+
+            <div class="profile-form-grid">
+
+                <div>
+                    <label for="name">Full Name *</label>
+                    <input type="text"
+                           id="name"
+                           name="name"
+                           value="{{ user['name'] }}"
+                           required>
+                </div>
+
+                <div>
+                    <label for="email">Email Address *</label>
+                    <input type="email"
+                           id="email"
+                           name="email"
+                           value="{{ user['email'] }}"
+                           required>
+                </div>
+
+                <div>
+                    <label for="phone">Phone Number</label>
+                    <input type="tel"
+                           id="phone"
+                           name="phone"
+                           value="{{ profile['phone'] if profile and profile['phone'] else '' }}"
+                           placeholder="Enter your phone number">
+                </div>
+
+                <div>
+                    <label for="location">Location</label>
+                    <input type="text"
+                           id="location"
+                           name="location"
+                           value="{{ profile['location'] if profile and profile['location'] else '' }}"
+                           placeholder="City, State">
+                </div>
+
+            </div>
+        </div>
+
+        <!-- 02. QUALIFICATIONS -->
+
+        <div class="profile-card">
+
+            <div class="profile-section-heading">
+                <p class="eyebrow">EDUCATION & SKILLS</p>
+                <h2>02. Qualifications</h2>
+            </div>
+
+            <div class="profile-form-grid">
+
+                <div class="full-width">
+                    <label for="university">University / College</label>
+                    <input type="text"
+                           id="university"
+                           name="university"
+                           value="{{ profile['university'] if profile and profile['university'] else '' }}"
+                           placeholder="Enter your university or college name">
+                </div>
+
+                <div>
+                    <label for="degree">Degree</label>
+                    <input type="text"
+                           id="degree"
+                           name="degree"
+                           value="{{ profile['degree'] if profile and profile['degree'] else '' }}"
+                           placeholder="Example: B.Tech">
+                </div>
+
+                <div>
+                    <label for="branch">Branch / Specialization</label>
+                    <input type="text"
+                           id="branch"
+                           name="branch"
+                           value="{{ profile['branch'] if profile and profile['branch'] else '' }}"
+                           placeholder="Example: Computer Science">
+                </div>
+
+                <div>
+                    <label for="graduation_year">Graduation Year</label>
+                    <input type="text"
+                           id="graduation_year"
+                           name="graduation_year"
+                           value="{{ profile['graduation_year'] if profile and profile['graduation_year'] else '' }}"
+                           placeholder="Example: 2028">
+                </div>
+
+                <div class="full-width">
+                    <label for="skills">Skills</label>
+                    <textarea id="skills"
+                              name="skills"
+                              placeholder="Python, SQL, Excel, HTML, CSS...">{{ profile['skills'] if profile and profile['skills'] else '' }}</textarea>
+                </div>
+
+                <div class="full-width">
+                    <label for="certifications">Certifications</label>
+                    <textarea id="certifications"
+                              name="certifications"
+                              placeholder="List your certifications and courses">{{ profile['certifications'] if profile and profile['certifications'] else '' }}</textarea>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- 03. EXPERIENCE -->
+
+        <div class="profile-card">
+
+            <div class="profile-section-heading">
+                <p class="eyebrow">WORK & PROJECTS</p>
+                <h2>03. Experience & Other Details</h2>
+            </div>
+
+            <div class="profile-form-grid">
+
+                <div class="full-width">
+                    <label for="internships">Previous Internships</label>
+                    <textarea id="internships"
+                              name="internships"
+                              placeholder="Company name, role, duration and responsibilities">{{ profile['internships'] if profile and profile['internships'] else '' }}</textarea>
+                </div>
+
+                <div class="full-width">
+                    <label for="previous_jobs">Previous Jobs / Work Experience</label>
+                    <textarea id="previous_jobs"
+                              name="previous_jobs"
+                              placeholder="Company name, job role and work experience">{{ profile['previous_jobs'] if profile and profile['previous_jobs'] else '' }}</textarea>
+                </div>
+
+                <div class="full-width">
+                    <label for="projects">Projects</label>
+                    <textarea id="projects"
+                              name="projects"
+                              placeholder="Mention your academic or personal projects">{{ profile['projects'] if profile and profile['projects'] else '' }}</textarea>
+                </div>
+
+                <div class="full-width">
+                    <label for="other_details">Additional Information</label>
+                    <textarea id="other_details"
+                              name="other_details"
+                              placeholder="Achievements, activities or other relevant information">{{ profile['other_details'] if profile and profile['other_details'] else '' }}</textarea>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- 04. RESUME -->
+
+        <div class="profile-card">
+
+            <div class="profile-section-heading">
+                <p class="eyebrow">DOCUMENTS</p>
+                <h2>04. Upload Your Resume</h2>
+            </div>
+
+            <div class="profile-form-grid">
+
+                <div class="full-width">
+                    <label for="resume_file">Choose Resume</label>
+
+                    <input type="file"
+                           id="resume_file"
+                           name="resume_file"
+                           accept=".pdf,.doc,.docx">
+
+                    <p class="profile-note">
+                        Accepted formats: PDF, DOC and DOCX. Maximum file size: 5 MB.
+                    </p>
+                </div>
+
+                <div class="full-width">
+                    {% if profile and profile['resume_filename'] %}
+                        <div class="profile-resume-notice">
+                            <strong>Resume uploaded:</strong>
+                            {{ profile['resume_filename'] }}
+                            <p class="profile-note">
+                                Choose another file above to replace your current resume.
+                            </p>
+                        </div>
+                    {% else %}
+                        <p class="profile-note">You haven't uploaded a resume yet.</p>
+                    {% endif %}
+                </div>
+
+            </div>
+        </div>
+
+        <button type="submit" class="button button-dark">
+            Save My Profile
+        </button>
+
+    </form>
+
+</section>
+
+{% endblock %}

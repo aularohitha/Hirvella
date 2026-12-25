@@ -1,0 +1,119 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard | Hirvella{% endblock %}
+
+{% block content %}
+
+<section class="page-heading">
+    <p class="eyebrow">YOUR SPACE</p>
+    <h1>Welcome, {{ session.get('user_name') }}.</h1>
+    <p class="muted">Here's an overview of your Hirvella activity.</p>
+</section>
+
+{% if session.get('user_role') == 'job_seeker' %}
+
+<section class="dashboard-panel">
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">JOB SEEKER</p>
+            <h2>Your Applications</h2>
+        </div>
+
+        <div class="dashboard-actions">
+            <a class="button button-dark" href="{{ url_for('my_profile') }}">
+                My Profile
+            </a>
+            <a class="button" href="{{ url_for('jobs') }}">
+                Explore Jobs
+            </a>
+        </div>
+    </div>
+
+    {% if applications %}
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Role</th>
+                    <th>Company</th>
+                    <th>Date Applied</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for application in applications %}
+                <tr>
+                    <td>{{ application.title }}</td>
+                    <td>{{ application.company }}</td>
+                    <td>{{ application.applied_at }}</td>
+                    <td><span class="status">{{ application.status }}</span></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <p>You haven't applied for any jobs yet.</p>
+        <a class="text-link" href="{{ url_for('jobs') }}">
+            Browse current opportunities ↗
+        </a>
+    </div>
+    {% endif %}
+</section>
+
+{% else %}
+
+<section class="dashboard-panel">
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">RECRUITER</p>
+            <h2>Your Job Listings</h2>
+        </div>
+        <a class="button button-dark" href="{{ url_for('post_job') }}">
+            Post a Job
+        </a>
+    </div>
+
+    {% if jobs %}
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Position</th>
+                    <th>Company</th>
+                    <th>Applications</th>
+                    <th>Manage</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for job in jobs %}
+                <tr>
+                    <td>{{ job.title }}</td>
+                    <td>{{ job.company }}</td>
+                    <td>{{ job.application_count }}</td>
+                    <td>
+                        <a class="text-link"
+                           href="{{ url_for('view_applications', job_id=job.id) }}">
+                            View Applicants ↗
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <p>You haven't posted a job yet.</p>
+        <a class="text-link" href="{{ url_for('post_job') }}">
+            Create your first listing ↗
+        </a>
+    </div>
+    {% endif %}
+</section>
+
+{% endif %}
+
+{% endblock %}

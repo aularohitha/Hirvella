@@ -1,0 +1,241 @@
+
+{% extends "base.html" %}
+
+{% block title %}Hirvella | Connecting Talent & Opportunity{% endblock %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+<section class="home-hero">
+
+    <div class="home-hero-content">
+
+        <p class="home-eyebrow">WELCOME TO HIRVELLA</p>
+
+        {% if session.get('user_id') and session.get('user_role') == 'recruiter' %}
+
+            <h1>Build your team.<br><em>Find your people.</em></h1>
+
+            <p class="home-hero-description">
+                Discover talented candidates, share opportunities
+                and build a team that moves your business forward.
+            </p>
+
+            <div class="home-buttons">
+                <a href="{{ url_for('post_job') }}" class="home-primary-btn">
+                    Post a Job <span>↗</span>
+                </a>
+                <a href="{{ url_for('dashboard') }}" class="home-secondary-btn">
+                    Go to Dashboard
+                </a>
+            </div>
+
+        {% elif session.get('user_id') %}
+
+            <h1>Your next opportunity<br><em>starts here.</em></h1>
+
+            <p class="home-hero-description">
+                Explore meaningful career opportunities, showcase
+                your experience and take the next step in your journey.
+            </p>
+
+            <div class="home-buttons">
+                <a href="{{ url_for('jobs') }}" class="home-primary-btn">
+                    Explore Jobs <span>↗</span>
+                </a>
+                <a href="{{ url_for('my_profile') }}" class="home-secondary-btn">
+                    My Profile
+                </a>
+            </div>
+
+        {% else %}
+
+            <h1>Find the right work.<br><em>Build your future.</em></h1>
+
+            <p class="home-hero-description">
+                A better way to discover career opportunities and
+                connect talented people with businesses that are
+                ready to grow.
+            </p>
+
+            <div class="home-buttons">
+                <a href="{{ url_for('jobs') }}" class="home-primary-btn">
+                    Explore Opportunities <span>↗</span>
+                </a>
+                <a href="{{ url_for('register') }}" class="home-secondary-btn">
+                    Get Started
+                </a>
+            </div>
+
+        {% endif %}
+
+        <div class="home-trust-note">
+            <span>●</span> Connecting people with possibilities.
+        </div>
+
+    </div>
+
+    <div class="home-hero-image">
+        <img
+            src="{{ url_for('static', filename='images/hirvella-hero-image.png') }}"
+            alt="Professionals collaborating in a modern workplace"
+        >
+
+        <div class="image-caption">
+            <span class="caption-dot"></span>
+            <div>
+                <strong>People first. Always.</strong>
+                <small>Better connections begin here.</small>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+
+<!-- INTRODUCTION -->
+<section class="home-intro">
+
+    <div class="home-intro-heading">
+        <p class="home-eyebrow">WHY HIRVELLA</p>
+
+        <h2>Where ambition meets<br><em>opportunity.</em></h2>
+    </div>
+
+    <div class="home-intro-text">
+        <p>
+            Finding the right job or the right person shouldn't be
+            complicated. Hirvella brings candidates and recruiters
+            together through a simple, accessible hiring experience.
+        </p>
+
+        <a href="{{ url_for('jobs') }}" class="home-underlined-link">
+            Discover opportunities ↗
+        </a>
+    </div>
+
+</section>
+
+
+<!-- FEATURES -->
+<section class="home-features">
+
+    <div class="home-section-heading">
+        <div>
+            <p class="home-eyebrow">WHAT YOU CAN DO</p>
+            <h2>A simpler way to move forward.</h2>
+        </div>
+        <p>Everything you need to take your next step.</p>
+    </div>
+
+    <div class="home-feature-grid">
+
+        <article class="home-feature-card">
+            <div class="feature-icon">01</div>
+            <h3>Explore Opportunities</h3>
+            <p>
+                Discover job openings across different roles
+                and find opportunities that match your interests.
+            </p>
+            <a href="{{ url_for('jobs') }}">Find your next role ↗</a>
+        </article>
+
+        <article class="home-feature-card">
+            <div class="feature-icon">02</div>
+            <h3>Showcase Your Skills</h3>
+            <p>
+                Create your candidate profile and share your
+                qualifications, experience and resume.
+            </p>
+            <a href="{{ url_for('register') }}">Create your profile ↗</a>
+        </article>
+
+        <article class="home-feature-card">
+            <div class="feature-icon">03</div>
+            <h3>Build Your Team</h3>
+            <p>
+                Recruiters can publish vacancies and manage
+                applications through one convenient platform.
+            </p>
+            <a href="{{ url_for('register') }}">Join as a recruiter ↗</a>
+        </article>
+
+    </div>
+
+</section>
+
+
+<!-- LATEST JOBS -->
+<section class="home-jobs">
+
+    <div class="home-section-heading">
+        <div>
+            <p class="home-eyebrow">EXPLORE WHAT'S NEW</p>
+            <h2>Recently added opportunities.</h2>
+        </div>
+
+        <a href="{{ url_for('jobs') }}" class="home-underlined-link">
+            View all jobs ↗
+        </a>
+    </div>
+
+    {% if latest_jobs %}
+
+        <div class="home-job-grid">
+
+            {% for job in latest_jobs %}
+
+                <article class="home-job-card">
+
+                    <p class="home-job-company">{{ job.company }}</p>
+
+                    <h3>{{ job.title }}</h3>
+
+                    <div class="home-job-details">
+                        <span>⌖ {{ job.location }}</span>
+                        <span>{{ job.job_type }}</span>
+                    </div>
+
+                    <a href="{{ url_for('jobs') }}">
+                        View opportunity <span>↗</span>
+                    </a>
+
+                </article>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="home-empty">
+            <h3>New opportunities are on their way.</h3>
+            <p>Check back soon to discover the latest job openings.</p>
+            <a href="{{ url_for('jobs') }}">Explore jobs ↗</a>
+        </div>
+
+    {% endif %}
+
+</section>
+
+
+<!-- FINAL CALL TO ACTION -->
+{% if not session.get('user_id') %}
+
+<section class="home-cta">
+
+    <div>
+        <p class="home-eyebrow">YOUR NEXT CHAPTER</p>
+        <h2>Ready to make<br><em>your next move?</em></h2>
+        <p>Join Hirvella and start exploring new possibilities.</p>
+    </div>
+
+    <a href="{{ url_for('register') }}" class="home-cta-button">
+        Create your account ↗
+    </a>
+
+</section>
+
+{% endif %}
+
+{% endblock %}

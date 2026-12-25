@@ -1,0 +1,86 @@
+
+{% extends "base.html" %}
+
+{% block title %}Post a Job | Hirvella{% endblock %}
+
+{% block content %}
+
+<section class="form-page">
+
+    <div class="form-intro">
+
+        <p class="eyebrow">FOR RECRUITERS</p>
+
+        <h1>
+            Find the right<br>
+            <em>person for the role.</em>
+        </h1>
+
+        <p class="muted">
+            Share the details of your opportunity with candidates.
+        </p>
+
+    </div>
+
+
+    <div class="form-card">
+
+        <h2>Job Details</h2>
+
+        <form method="POST" action="{{ url_for('post_job') }}">
+
+            <label for="title">Job Title *</label>
+
+            <input id="title" name="title"
+                   placeholder="e.g. Python Developer" required>
+
+
+            <label for="company">Company Name *</label>
+
+            <input id="company" name="company"
+                   placeholder="Your company" required>
+
+
+            <label for="location">Location *</label>
+
+            <input id="location" name="location"
+                   placeholder="e.g. Hyderabad / Remote" required>
+
+
+            <label for="job_type">Employment Type *</label>
+
+            <select id="job_type" name="job_type" required>
+
+                <option value="">Choose type</option>
+                <option>Full-time</option>
+                <option>Part-time</option>
+                <option>Internship</option>
+                <option>Contract</option>
+
+            </select>
+
+
+            <label for="salary">Salary Range</label>
+
+            <input id="salary" name="salary"
+                   placeholder="e.g. ₹3–5 LPA">
+
+
+            <label for="description">Job Description *</label>
+
+            <textarea id="description" name="description"
+                      rows="6" required
+                      placeholder="Describe responsibilities, skills and qualifications..."></textarea>
+
+
+            <button class="button button-dark button-full" type="submit">
+                Publish Job
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}

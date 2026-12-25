@@ -1,0 +1,78 @@
+
+{% extends "base.html" %}
+
+{% block title %}Login | Hirvella{% endblock %}
+
+{% block content %}
+
+<section class="auth-layout">
+
+    <div class="auth-aside">
+
+        <p class="eyebrow">WELCOME BACK</p>
+
+        <h1>
+            Your next step<br>
+            starts <em>here.</em>
+        </h1>
+
+        <p>
+            Pick up where you left off and keep moving
+            towards the right opportunity.
+        </p>
+
+    </div>
+
+
+    <div class="auth-card">
+
+        <p class="eyebrow">YOUR ACCOUNT</p>
+
+        <h2>Log in to Hirvella</h2>
+
+        <p class="muted">
+            Enter your account details below.
+        </p>
+
+
+        <form method="POST" action="{{ url_for('login') }}">
+
+            <label for="email">Email Address</label>
+
+            <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="Enter your email"
+                required
+            >
+
+
+            <label for="password">Password</label>
+
+            <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Enter your password"
+                required
+            >
+
+
+            <button class="button button-dark button-full" type="submit">
+                Login
+            </button>
+
+        </form>
+
+
+        <p class="auth-switch">
+            New to Hirvella?
+            <a href="{{ url_for('register') }}">Create an account</a>
+        </p>
+
+    </div>
+
+</section>
+
+{% endblock %}

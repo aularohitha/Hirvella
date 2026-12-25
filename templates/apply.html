@@ -1,0 +1,58 @@
+
+{% extends "base.html" %}
+
+{% block title %}Apply | Hirvella{% endblock %}
+
+{% block content %}
+
+<section class="form-page">
+
+    <div class="form-intro">
+        <p class="eyebrow">YOUR NEXT OPPORTUNITY</p>
+        <h1>Apply for<br><em>{{ job.title }}</em></h1>
+        <p class="muted">{{ job.company }} · {{ job.location }}</p>
+    </div>
+
+    <div class="form-card">
+        <h2>Submit Your Application</h2>
+
+        <form method="POST"
+              enctype="multipart/form-data"
+              action="{{ url_for('apply', job_id=job.id) }}">
+
+            {% if has_profile_resume %}
+                <div class="profile-resume-notice">
+                    Your resume from My Profile will be used automatically if you don't upload another file.
+                </div>
+            {% else %}
+                <p class="muted">
+                    Please upload your resume below. You can also save it in My Profile for future applications.
+                </p>
+            {% endif %}
+
+            <label for="resume">Upload a different resume (optional if your profile has one)</label>
+            <input
+                id="resume"
+                type="file"
+                name="resume"
+                accept=".pdf,.doc,.docx"
+            >
+
+            <label for="cover_letter">Short Note (Optional)</label>
+            <textarea
+                id="cover_letter"
+                name="cover_letter"
+                rows="5"
+                placeholder="Tell the recruiter why you're interested..."
+            ></textarea>
+
+            <button class="button button-dark button-full" type="submit">
+                Submit Application
+            </button>
+
+        </form>
+    </div>
+
+</section>
+
+{% endblock %}

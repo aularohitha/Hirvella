@@ -1,0 +1,7 @@
+venv/
+.env
+__pycache__/
+*.pyc
+hirvella.db
+static/uploads/*
+!static/uploads/.gitkeep
